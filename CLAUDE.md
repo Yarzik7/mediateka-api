@@ -3,6 +3,8 @@
 ## Docs
 
 - `PRD.md`: product scope, business rules and open questions. Read it before you add or change a feature, an endpoint, a validation limit or a product rule. If the task depends on an open question there, ask the user.
+- `specs/`: one spec per feature, `specs/<feature>.md`. Read the feature's spec before you build or change that feature.
+- `docs/openapi.yaml`: the OpenAPI description of every endpoint. When you add, change or remove an endpoint, update it in the same change.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you choose the next task or when the user asks what to work on.
 
 ## Checks
