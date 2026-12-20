@@ -30,8 +30,22 @@ export const updateMediaSchema = z
 
 export const mediaSortSchema = z.enum(["rating_desc", "rating_asc"]);
 
+// One or more types in one comma-separated value, such as "book,series".
+// A repeated parameter arrives as an array and fails the string check.
+const mediaTypeListSchema = z
+  .string()
+  .transform((value) => value.split(","))
+  .pipe(
+    z
+      .array(mediaTypeSchema)
+      .refine((types) => new Set(types).size === types.length, {
+        error: "Each type may appear only once",
+      }),
+  );
+
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  type: mediaTypeListSchema.optional(),
   sort: mediaSortSchema.optional(),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
@@ -41,6 +55,7 @@ export const mediaIdParamsSchema = z.object({
   id: z.coerce.number().int().min(1).max(2147483647),
 });
 
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type MediaSortValue = z.infer<typeof mediaSortSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;

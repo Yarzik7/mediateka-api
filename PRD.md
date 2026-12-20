@@ -10,7 +10,7 @@ Each user is one person who keeps their own list.
 
 - **Account:** register, log in, log out, see the current user.
 - **Media list:** add, view, change and delete items. An item has a title, a type, a status, a rating and a completion date.
-- **Browsing:** page through the list, filter it by status and sort it by rating.
+- **Browsing:** page through the list, filter it by status and by type, and sort it by rating.
 
 There are no other features.
 
@@ -21,6 +21,7 @@ There are no other features.
 - Users do not see each other's items.
 - A rating is an integer from 1 to 5. Only completed items have a rating.
 - The list can be sorted by rating, highest first or lowest first. Without this, the newest items come first. Items without a rating come last in both orders. Items with the same rating, and items without a rating, come newest first. The sort works together with the status filter and with paging. An unknown or repeated sort value is an error.
+- The list can be filtered by one or more types, given in one comma-separated value without spaces, such as `book,series`. The list then holds the items of any chosen type. The type filter works together with the status filter (an item must match both), with the sort and with paging; the page totals count only the selected items. An unknown type, a type in a different letter case, a type given twice, an empty value, a value with spaces and a repeated type parameter are errors. The status filter takes one status.
 
 ### Taken from the code
 
@@ -56,7 +57,7 @@ Current behavior is not a decision.
 3. **Leaving `completed`:** should the rating and the completion date be erased, or is a history needed? Currently they are erased.
 4. **More statuses:** is a status such as "dropped" needed? Currently there are three statuses.
 5. **Duplicates:** can a user add the same title and type twice? Currently allowed.
-6. **Finding items:** which other filters, search and sort orders are needed? Must search ignore letter case in Cyrillic titles? Currently there are the status filter and the sort by rating. Sorting by rating was decided on 2026-12-21 and is done (see Confirmed by the product owner and `specs/sort-by-rating.md`). Other sort fields, sorting by several fields and a rating range filter are not decided.
+6. **Finding items:** which other filters, search and sort orders are needed? Must search ignore letter case in Cyrillic titles? Currently there are the status filter, the type filter and the sort by rating. Sorting by rating and filtering by type were decided on 2026-12-21 and are done (see Confirmed by the product owner, `specs/sort-by-rating.md` and `specs/filter-by-type.md`). Other sort fields, sorting by several fields and a rating range filter are not decided.
 7. **Time zone:** which time zone defines a period such as "completed this year"? Currently dates are stored and returned in UTC.
 8. **Deletion:** is permanent deletion acceptable, or is undo needed? Currently deletion is permanent.
 9. **Access:** will lists always be private, or are sharing or an administrator role needed? Currently neither exists.
