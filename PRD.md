@@ -1,0 +1,62 @@
+# mediateka-api: product requirements
+
+## Product
+
+A REST API to keep a personal list of books, movies, series and games. There is no frontend.
+
+Each user is one person who keeps their own list.
+
+## Features
+
+- **Account:** register, log in, log out, see the current user.
+- **Media list:** add, view, change and delete items. An item has a title, a type, a status, a rating and a completion date.
+- **Browsing:** page through the list and filter it by status.
+
+There are no other features.
+
+## Business rules
+
+### Confirmed by the product owner
+
+- Users do not see each other's items.
+- A rating is an integer from 1 to 5. Only completed items have a rating.
+
+### Taken from the code
+
+The code works this way. The product owner has not confirmed each rule separately.
+
+**Items**
+
+- The type is `book`, `movie`, `series` or `game`.
+- The status is `planned`, `in_progress` or `completed`. A new item is `planned` by default. Any status can change to any other.
+- A title has 1 to 100 characters, without spaces at the start and end.
+- A rating is optional for a completed item.
+- The server sets the completion date when an item becomes completed. The date does not change while the item stays completed.
+- A request for another user's item gets the same "not found" answer as a request for an item that does not exist.
+
+**List**
+
+- The newest items come first.
+- A page has 20 items by default and 100 at most.
+
+**Accounts**
+
+- One account per email. Letter case in the email does not matter.
+- A password has at least 8 characters.
+- A session ends 7 days after login. Activity does not extend it.
+- A user can have several sessions. Logout ends only the current one.
+
+## Open questions
+
+Current behavior is not a decision.
+
+1. **Clearing a rating:** can a user remove a rating and keep the item completed? Currently not possible.
+2. **Completion date:** can a user set it by hand, for example for a book finished last year? Currently not possible.
+3. **Leaving `completed`:** should the rating and the completion date be erased, or is a history needed? Currently they are erased.
+4. **More statuses:** is a status such as "dropped" needed? Currently there are three statuses.
+5. **Duplicates:** can a user add the same title and type twice? Currently allowed.
+6. **Finding items:** which other filters, search and sort orders are needed? Where do items without a rating go in a sort by rating? Must search ignore letter case in Cyrillic titles? Currently there is only the status filter.
+7. **Time zone:** which time zone defines a period such as "completed this year"? Currently dates are stored and returned in UTC.
+8. **Deletion:** is permanent deletion acceptable, or is undo needed? Currently deletion is permanent.
+9. **Access:** will lists always be private, or are sharing or an administrator role needed? Currently neither exists.
+10. **Deployment:** will the app be deployed, or stay a local learning project? Currently the README calls it a learning project.
