@@ -55,7 +55,13 @@ Current behavior is not a decision.
 3. **Leaving `completed`:** should the rating and the completion date be erased, or is a history needed? Currently they are erased.
 4. **More statuses:** is a status such as "dropped" needed? Currently there are three statuses.
 5. **Duplicates:** can a user add the same title and type twice? Currently allowed.
-6. **Finding items:** which other filters, search and sort orders are needed? Where do items without a rating go in a sort by rating? Must search ignore letter case in Cyrillic titles? Currently there is only the status filter.
+6. **Finding items:** which other filters, search and sort orders are needed? Must search ignore letter case in Cyrillic titles? Currently there is only the status filter. Sorting by rating is decided (2026-12-21) and planned in `ROADMAP.md`:
+   - The client asks for it explicitly: highest rating first or lowest rating first. Without it, the newest items come first, as now.
+   - Items without a rating come last in both directions.
+   - Items with the same rating, and items without a rating, come newest first.
+   - It works together with the status filter and with paging: filter first, then sort, then split into pages.
+   - An unknown sort value gets a 400 error that names the parameter.
+   - Not included: other sort fields, sorting by several fields, a rating range filter, changes to how a rating is set or cleared.
 7. **Time zone:** which time zone defines a period such as "completed this year"? Currently dates are stored and returned in UTC.
 8. **Deletion:** is permanent deletion acceptable, or is undo needed? Currently deletion is permanent.
 9. **Access:** will lists always be private, or are sharing or an administrator role needed? Currently neither exists.
