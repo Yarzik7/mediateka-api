@@ -1,6 +1,6 @@
 # Spec: Sort the media list by rating
 
-Status: in progress (see `ROADMAP.md`).
+Status: done (see `ROADMAP.md`).
 
 ## Goal
 
@@ -19,7 +19,7 @@ Done when:
 7. An unknown sort value gets a 400 error that names the sort parameter.
 8. Users still see only their own items.
 9. `docs/openapi.yaml` describes the new query input of `GET /media`, its allowed values and its 400 error.
-10. `PRD.md` describes the feature: the Features section lists sorting by rating, and the List rules state both orders and the rules above.
+10. `PRD.md` describes the feature: the Features section lists sorting by rating, "Confirmed by the product owner" states both orders and the rules above, and the List rule on the default order points to them.
 
 ## Edge cases
 
