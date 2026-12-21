@@ -29,24 +29,24 @@ The code works this way. The product owner has not confirmed each rule separatel
 
 **Items**
 
-- The type is `book`, `movie`, `series` or `game`.
-- The status is `planned`, `in_progress` or `completed`. A new item is `planned` by default. Any status can change to any other.
-- A title has 1 to 100 characters, without spaces at the start and end.
-- A rating is optional for a completed item.
-- The server sets the completion date when an item becomes completed. The date does not change while the item stays completed.
-- A request for another user's item gets the same "not found" answer as a request for an item that does not exist.
+- The type is `book`, `movie`, `series` or `game`. Source: `prisma/schema.prisma:11-16`, `src/media/media.schema.ts:4`.
+- The status is `planned`, `in_progress` or `completed`. A new item is `planned` by default. Any status can change to any other. Source: `prisma/schema.prisma:18-22`, `prisma/schema.prisma:46`, `src/media/media.schema.ts:14`, `src/media/media.schema.ts:22`, `src/media/completion-rule.ts:20`.
+- The server removes spaces, tabs and line breaks at the start and end of a title. After that, the title must have 1 to 100 characters. A title of only spaces is an error. Source: `src/media/media.schema.ts:7`.
+- A rating is optional for a completed item. Source: `src/media/media.schema.ts:15`, `src/media/completion-rule.ts:43`.
+- The server sets the completion date when an item becomes completed. The date does not change while the item stays completed. Source: `src/media/completion-rule.ts:35-43`.
+- A request for another user's item gets the same "not found" answer as a request for an item that does not exist. Source: `src/media/media.service.ts:90-98`, `src/media/media.service.ts:143-149`.
 
 **List**
 
-- The newest items come first, unless the list is sorted by rating. The rules of that sort are under "Confirmed by the product owner".
-- A page has 20 items by default and 100 at most.
+- The newest items come first, unless the list is sorted by rating. The rules of that sort are under "Confirmed by the product owner". Source: `src/media/media.service.ts:46-60`.
+- A page has 20 items by default and 100 at most. Source: `src/media/media.schema.ts:51`.
 
 **Accounts**
 
-- One account per email. Letter case in the email does not matter.
-- A password has at least 8 characters.
-- A session ends 7 days after login. Activity does not extend it.
-- A user can have several sessions. Logout ends only the current one.
+- One account per email. Letter case in the email does not matter. Source: `prisma/schema.prisma:26`, `src/auth/auth.schema.ts:3`, `src/auth/auth.service.ts:47-53`.
+- A password has at least 8 characters. Source: `src/auth/auth.schema.ts:7`.
+- A session ends 7 days after login. Activity does not extend it. Source: `src/auth/auth.service.ts:9`, `src/auth/auth.service.ts:32`, `src/auth/auth.service.ts:91-95`.
+- A user can have several sessions. Logout ends only the current one. Source: `src/auth/auth.service.ts:26-36`, `src/auth/auth.service.ts:69`, `src/auth/auth.service.ts:73-75`.
 
 ## Open questions
 
